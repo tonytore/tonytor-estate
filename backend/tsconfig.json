@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "./dist",
+    "rootDir": "./",
+    "strict": true,
+    "resolveJsonModule": true,
+    "allowJs": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "types": ["node"],
+    "paths": {
+      "@/*": ["./*"],
+      "@src/*": ["./src/*"]
+    }
+  },
+  "include": ["./src/**/*.ts", "./src/**/*.d.ts"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "prisma",
+    "src/middleware/authenticator_without_email_verification.ts",
+    "src/middleware/limiter.ts",
+    "src/types/user.ts",
+    "src/types/socket.d.ts",
+    "src/redis",
+    "src/redis/**/*",
+    "src/events",
+    "src/events/**/*",
+    "src/socket",
+    "src/socket/**/*",
+    "src/module/notification",
+    "src/module/notification/**/*",
+    "src/module/user/user.service.ts",
+    "src/module/user/user.repository.ts",
+    "src/module/user/user.schema.ts",
+    "src/utils/sendEmail.ts",
+    "src/utils/helper/email.helper.ts"
+  ]
+}
