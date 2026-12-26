@@ -4,8 +4,15 @@ import { z } from 'zod'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { AlertCircle, Eye, EyeOff, Loader2, Lock } from 'lucide-react'
+
 import OAuth from '#/components/OAuth'
-import { apiRequest, setStoredRefreshToken, setStoredToken, setStoredUser } from '#/lib/api'
+
+import {
+  apiRequest,
+  setStoredRefreshToken,
+  setStoredToken,
+  setStoredUser,
+} from '#/lib/api'
 
 const signinSchema = z.object({
   email: z.string().trim().email('Please provide a valid email address'),
@@ -166,7 +173,7 @@ const SignIn = () => {
             </button>
           )}
         />
-        <OAuth/>
+        <OAuth />
       </form>
       <div className="mt-5 flex gap-2">
         <span>Don't Have an account?</span>

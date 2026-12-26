@@ -36,12 +36,12 @@ export const UserController = {
       res,
       "User registered successfully",
       { data: result },
-      201
+      201,
     );
   }),
 
   google: catchAsync(async (req: Request, res: Response) => {
-    const { name, email,photo } = req.body;
+    const { name, email, photo } = req.body;
     // const result = await UserService.googleSignIn({
     //   name,
     //   email,
@@ -50,13 +50,29 @@ export const UserController = {
 
     const user = await db.user.findUnique({ where: { email } });
     if (user) {
-      const { accessToken } = generateTokens(user);
+      const { accessToken, refreshToken } = generateTokens(user);
       const { password, ...rest } = user;
       void password;
+      const result = {
+        user: {
+          email,
+          username: name,
+          photo,
+          refreshToken,
+        },
+        accessToken,
+      };
       res
         .cookie("accessToken", accessToken, appConfig.ACCESS_COOKIE_OPTIONS)
         .status(200)
-        .json(rest);
+        .json(result);
+      return successResponse(
+        req,
+        res,
+        "User login successfully",
+        { data: rest },
+        201,
+      );
     } else {
       const generatePassword = Math.random().toString(36).slice(-8);
       const hashPass = await bcrypt.hash(generatePassword, 10);
@@ -70,20 +86,29 @@ export const UserController = {
         },
       });
 
-      const { accessToken } = generateTokens(newUser);
+      const { accessToken, refreshToken } = generateTokens(newUser);
       const { password, ...rest } = newUser;
       void password;
+      const result = {
+        user: {
+          email,
+          username: name,
+          photo,
+          refreshToken,
+        },
+        accessToken,
+      };
       res
         .cookie("accessToken", accessToken, appConfig.ACCESS_COOKIE_OPTIONS)
         .status(200)
-        .json(rest);
+        .json(result);
 
       return successResponse(
         req,
         res,
-        "User registered successfully",
+        "User login successfully",
         { data: rest },
-        201
+        201,
       );
     }
   }),
@@ -95,12 +120,12 @@ export const UserController = {
     res.cookie(
       "accessToken",
       result.accessToken,
-      appConfig.ACCESS_COOKIE_OPTIONS
+      appConfig.ACCESS_COOKIE_OPTIONS,
     );
     res.cookie(
       "refreshToken",
       result.refreshToken,
-      appConfig.REFRESH_COOKIE_OPTIONS
+      appConfig.REFRESH_COOKIE_OPTIONS,
     );
     return successResponse(req, res, "Logged in successfully", {
       data: result,
@@ -114,12 +139,12 @@ export const UserController = {
     res.cookie(
       "accessToken",
       tokens.accessToken,
-      appConfig.ACCESS_COOKIE_OPTIONS
+      appConfig.ACCESS_COOKIE_OPTIONS,
     );
     res.cookie(
       "refreshToken",
       tokens.refreshToken,
-      appConfig.REFRESH_COOKIE_OPTIONS
+      appConfig.REFRESH_COOKIE_OPTIONS,
     );
     return successResponse(req, res, "Token refreshed successfully", {
       data: tokens,
@@ -141,7 +166,7 @@ export const UserController = {
     const result = await UserService.changePassword(
       userId,
       req.body.currentPassword,
-      req.body.newPassword
+      req.body.newPassword,
     );
     return successResponse(req, res, result.message, { data: null });
   }),
@@ -165,7 +190,7 @@ export const UserController = {
       res,
       "User created successfully",
       { data: newUser },
-      201
+      201,
     );
   }),
 

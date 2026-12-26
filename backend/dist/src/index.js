@@ -8,7 +8,7 @@ const httpServer = http.createServer(app);
 const initializeApp = async () => {
     try {
         httpServer.listen(appConfig.PORT, () => {
-            logger.info(`[YOSUR Backend]: Server is running at http://localhost:${appConfig.PORT}`);
+            logger.info(`[TonytorEstate Backend]: Server is running at http://localhost:${appConfig.PORT}`);
         });
         await connectToDB();
     }

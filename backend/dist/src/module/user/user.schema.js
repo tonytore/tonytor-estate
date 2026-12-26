@@ -4,9 +4,8 @@ export const signupSchema = Joi.object({
     params: Joi.object().length(0),
     query: Joi.object().length(0),
     body: Joi.object({
-        username: stringValidator(2, 50),
+        name: stringValidator(2, 50),
         email: emailValidator(),
-        password: passwordValidator("Password"),
         photo: fileValidator(),
         phone: Joi.string().allow(null, "").optional(),
     }),

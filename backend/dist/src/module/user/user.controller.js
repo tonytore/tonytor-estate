@@ -1,20 +1,91 @@
-import { UserService } from "./user.service.js";
+import { generateTokens, UserService } from "./user.service.js";
 import appConfig from "../../config/app_config.js";
 import catchAsync from "../../utils/helper/catch_async.js";
 import { successResponse } from "../../utils/helper/response-helper.js";
+import { db } from "../../lib/prisma.js";
+import bcrypt from "bcrypt";
 export const UserController = {
     // --- Auth Actions ---
     signup: catchAsync(async (req, res) => {
+        const { username, email, password, phone } = req.body;
         const photo = req.file?.filename
             ? `/uploads/users/${req.file.filename}`
             : null;
         const result = await UserService.register({
-            ...req.body,
+            username,
+            email,
+            password,
+            phone,
             photo,
         });
-        res.cookie("accessToken", result.accessToken, appConfig.ACCESS_COOKIE_OPTIONS);
-        res.cookie("refreshToken", result.refreshToken, appConfig.REFRESH_COOKIE_OPTIONS);
+        // res.cookie(
+        //   "accessToken",
+        //   result.accessToken,
+        //   appConfig.ACCESS_COOKIE_OPTIONS,
+        // );
+        // res.cookie(
+        //   "refreshToken",
+        //   result.refreshToken,
+        //   appConfig.REFRESH_COOKIE_OPTIONS,
+        // );
         return successResponse(req, res, "User registered successfully", { data: result }, 201);
+    }),
+    google: catchAsync(async (req, res) => {
+        const { name, email, photo } = req.body;
+        // const result = await UserService.googleSignIn({
+        //   name,
+        //   email,
+        //   photo: photo ? photo : "",
+        // });
+        const user = await db.user.findUnique({ where: { email } });
+        if (user) {
+            const { accessToken, refreshToken } = generateTokens(user);
+            const { password, ...rest } = user;
+            void password;
+            const result = {
+                user: {
+                    email,
+                    username: name,
+                    photo,
+                    refreshToken,
+                },
+                accessToken,
+            };
+            res
+                .cookie("accessToken", accessToken, appConfig.ACCESS_COOKIE_OPTIONS)
+                .status(200)
+                .json(result);
+            return successResponse(req, res, "User login successfully", { data: rest }, 201);
+        }
+        else {
+            const generatePassword = Math.random().toString(36).slice(-8);
+            const hashPass = await bcrypt.hash(generatePassword, 10);
+            const newUser = await db.user.create({
+                data: {
+                    username: name.split(" ").join(" ").toLowerCase(),
+                    email: email,
+                    password: hashPass,
+                    photo,
+                },
+            });
+            const { accessToken, refreshToken } = generateTokens(newUser);
+            const { password, ...rest } = newUser;
+            void password;
+            const result = {
+                user: {
+                    email,
+                    username: name,
+                    photo,
+                    refreshToken,
+                },
+                accessToken,
+            };
+            res
+                .cookie("accessToken", accessToken, appConfig.ACCESS_COOKIE_OPTIONS)
+                .status(200)
+                .json(result);
+            return successResponse(req, res, "User login successfully", { data: rest }, 201);
+        }
     }),
     login: catchAsync(async (req, res) => {
         const { email, password } = req.body;

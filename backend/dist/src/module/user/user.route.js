@@ -7,6 +7,7 @@ import { upload } from "../../utils/helper/multer.js";
 const router = Router();
 router.post("/auth/signup", upload("users").single("photo"), validate(signupSchema), UserController.signup);
 router.post("/auth/login", validate(loginSchema), UserController.login);
+router.post("/auth/google", validate(signupSchema), UserController.google);
 router.post("/auth/refresh", UserController.refresh);
 router.post("/auth/signout", UserController.signout);
 router.put("/auth/change-password", authMiddleware, validate(changePasswordSchema), UserController.changePassword);

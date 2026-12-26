@@ -12,13 +12,13 @@ export function generateTokens(user: { id: string; email: string }) {
   const accessToken = jwt.sign(
     { id: user.id, email: user.email },
     appConfig.ACCESS_TOKEN_SECRET,
-    { expiresIn: "15m" }
+    { expiresIn: "15m" },
   );
 
   const refreshToken = jwt.sign(
     { id: user.id, email: user.email },
     appConfig.REFRESH_TOKEN_SECRET,
-    { expiresIn: "7d" }
+    { expiresIn: "7d" },
   );
 
   return { accessToken, refreshToken };
@@ -39,7 +39,7 @@ export const UserService = {
       throw new BadRequestError(
         "User with this email already exists",
         "UserService",
-        "email"
+        "email",
       );
     }
 
@@ -75,7 +75,6 @@ export const UserService = {
   },
 
   // async googleSignIn(payload: { name: string; email: string; photo: string }) {
-    
 
   //   if (user) {
   //     const { accessToken, refreshToken } = generateTokens(user);
@@ -120,25 +119,25 @@ export const UserService = {
     if (!user) {
       throw new UnauthenticatedError(
         "Invalid email or password",
-        "UserService"
+        "UserService",
       );
     }
 
     if (!user.isActive) {
       throw new BadRequestError(
         "Account is inactive. Please contact administration.",
-        "UserService"
+        "UserService",
       );
     }
 
     const isValidPassword = await bcrypt.compare(
       payload.password,
-      user.password
+      user.password,
     );
     if (!isValidPassword) {
       throw new UnauthenticatedError(
         "Invalid email or password",
-        "UserService"
+        "UserService",
       );
     }
 
@@ -172,7 +171,7 @@ export const UserService = {
     } catch {
       throw new UnauthenticatedError(
         "Invalid or expired refresh token",
-        "UserService"
+        "UserService",
       );
     }
 
@@ -180,7 +179,7 @@ export const UserService = {
     if (!user || user.refreshToken !== refreshToken) {
       throw new UnauthenticatedError(
         "Session invalidated. Please sign in again",
-        "UserService"
+        "UserService",
       );
     }
 
@@ -267,13 +266,13 @@ export const UserService = {
       throw new BadRequestError(
         "User with this email already exists",
         "UserService",
-        "email"
+        "email",
       );
     }
 
     const passwordHash = await bcrypt.hash(
       payload.password || "Password@123",
-      10
+      10,
     );
     return db.user.create({
       data: {
@@ -300,7 +299,7 @@ export const UserService = {
       username?: string;
       phone?: string;
       isActive?: boolean;
-    }
+    },
   ) {
     return db.user.update({
       where: { id },

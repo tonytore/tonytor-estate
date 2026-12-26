@@ -44,6 +44,42 @@ export const UserService = {
             refreshToken,
         };
     },
+    // async googleSignIn(payload: { name: string; email: string; photo: string }) {
+    //   if (user) {
+    //     const { accessToken, refreshToken } = generateTokens(user);
+    //     res.cookie(
+    //           "accessToken",
+    //           accessToken,
+    //           appConfig.ACCESS_COOKIE_OPTIONS,
+    //         );
+    //         res.cookie(
+    //           "refreshToken",
+    //           result.refreshToken,
+    //           appConfig.REFRESH_COOKIE_OPTIONS,
+    //         );
+    //   } else {
+    //     const generatePassword = Math.random().toString(36).slice(-8);
+    //     const hashPass = await bcrypt.hash(generatePassword, 10);
+    //     await db.user.create({
+    //       data: {
+    //         username:
+    //           payload.name.split(" ").join("").toLowerCase() +
+    //           Math.random().toString(36).slice(-4),
+    //         email: payload.email,
+    //         password: hashPass,
+    //         photo: payload.photo,
+    //       },
+    //     });
+    //     return {
+    //       user: {
+    //         id: user!.id,
+    //         email: user!.email,
+    //         username: user!.username,
+    //         photo: user!.photo,
+    //       },
+    //     };
+    //   }
+    // },
     async login(payload) {
         const user = await db.user.findUnique({ where: { email: payload.email } });
         if (!user) {

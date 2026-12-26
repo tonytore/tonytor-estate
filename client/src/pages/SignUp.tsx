@@ -201,7 +201,7 @@ const SignUp = () => {
             </button>
           )}
         />
-        <OAuth/>
+        <OAuth />
       </form>
       <div className="mt-5 flex gap-2">
         <span>Have an account?</span>

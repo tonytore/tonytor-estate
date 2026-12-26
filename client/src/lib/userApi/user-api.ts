@@ -5,7 +5,6 @@ const TOKEN_KEY = 'tonytor_admin_token'
 const REFRESH_TOKEN_KEY = 'tonytor_admin_refresh_token'
 const USER_KEY = 'tonytor_admin_user'
 
-
 export function clearAuthStorage() {
   localStorage.removeItem(TOKEN_KEY)
   localStorage.removeItem(REFRESH_TOKEN_KEY)
@@ -25,7 +24,6 @@ export async function createUserApi(userData: {
   const res = await apiClient.post('/users', userData)
   return res.data?.data
 }
-
 
 export async function deleteUserApi(id: string): Promise<void> {
   await apiClient.delete(`/users/${id}`)
