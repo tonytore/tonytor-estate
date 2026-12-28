@@ -54,13 +54,19 @@ export const UserController = {
       const { password, ...rest } = user;
       void password;
       const result = {
-        user: {
-          email,
-          username: name,
-          photo,
-          refreshToken,
+        current_user: {
+          user: {
+            id: user.id,
+            email,
+            username: name,
+            photo,
+            isActive: user.isActive,
+            refreshToken,
+            createdAt: user.createdAt,
+            updatedAt: user.updatedAt
+          },
+          accessToken,
         },
-        accessToken,
       };
       res
         .cookie("accessToken", accessToken, appConfig.ACCESS_COOKIE_OPTIONS)
@@ -89,14 +95,20 @@ export const UserController = {
       const { accessToken, refreshToken } = generateTokens(newUser);
       const { password, ...rest } = newUser;
       void password;
-      const result = {
-        user: {
-          email,
-          username: name,
-          photo,
-          refreshToken,
+          const result = {
+        current_user: {
+          user: {
+            id: newUser.id,
+            email,
+            username: name,
+            photo,
+            isActive: newUser.isActive,
+            refreshToken,
+            createdAt: newUser.createdAt,
+            updatedAt: newUser.updatedAt
+          },
+          accessToken,
         },
-        accessToken,
       };
       res
         .cookie("accessToken", accessToken, appConfig.ACCESS_COOKIE_OPTIONS)

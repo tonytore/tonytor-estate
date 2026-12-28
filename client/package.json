@@ -6,7 +6,7 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "dev": "vite dev --port 3000",
+    "dev": "vite dev --port 3003",
     "generate-routes": "tsr generate",
     "build": "vite build",
     "preview": "vite preview",
@@ -25,6 +25,7 @@
     "@tanstack/react-router-devtools": "1.167.5",
     "axios": "^1.22.0",
     "class-variance-authority": "^0.7.1",
+    "client": "link:",
     "cn": "^0.5.2",
     "firebase": "^13.5.1",
     "lucide-react": "^1.94.0",

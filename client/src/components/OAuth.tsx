@@ -1,13 +1,15 @@
-import { apiRequest } from '#/lib/api'
+import { apiRequest, setStoredRefreshToken, setStoredToken, setStoredUser } from '#/lib/api'
 import { app } from '#/utils/firebase'
-import { useNavigate } from '@tanstack/react-router'
+ import { useNavigate } from '@tanstack/react-router'
 
 import { getAuth, GoogleAuthProvider, signInWithPopup } from 'firebase/auth'
+import { toast } from 'sonner'
 // import { toast } from 'sonner'
 
 const OAuth = () => {
+  const navigate = useNavigate()
   const handleGoogleClick = async () => {
-    const navigate = useNavigate()
+     
     try {
       const provider = new GoogleAuthProvider()
       const auth = getAuth(app)
@@ -23,11 +25,21 @@ const OAuth = () => {
           photo: result.user.photoURL,
         }),
       })
-      const data = await res.json()
-      console.log(data)
-      navigate({ to: '/' })
+      const data = res.current_user
+
+      console.log("dataaaaaaaaaaa" , data)
+      console.log('Google sign-in successful:', result.user)
+      if(res?.current_user?.accessToken && res?.current_user?.user){ 
+        const { user, accessToken } = data
+          if (accessToken) setStoredToken(accessToken)
+          if (user.refreshToken) setStoredRefreshToken(user.refreshToken)
+          if (user) setStoredUser(user)
+          toast.success(`Welcome back, ${user.username || 'Admin'}`)
+          navigate({ to: '/' })
+      }
+      
     } catch (error) {
-      throw new Error(`Could't sign in with google`)
+      console.log(`Could't sign in with google ${error}`)
     }
   }
   return (

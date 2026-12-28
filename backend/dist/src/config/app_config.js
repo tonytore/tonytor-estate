@@ -21,7 +21,7 @@ const readEnv = (key, fallback = "") => {
         : value;
 };
 const allowedOriginsList = (process.env.ALLOWED_ORIGINS ||
-    "http://localhost:3000,http://84.247.181.120:6001,http://localhost:6001")
+    "http://localhost:3003,http://84.247.181.120:6001,http://localhost:6001")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);

@@ -64,7 +64,7 @@ const SignIn = () => {
   })
   return (
     <div className="p-3 max-w-lg mx-auto">
-      <h1 className="text-3xl font-semibold my-7 text-center">Sign Up</h1>
+      <h1 className="text-3xl font-semibold my-7 text-center">Sign In</h1>
       {serverError && (
         <div className="mb-6 p-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-300 text-xs flex items-center gap-2.5">
           <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
